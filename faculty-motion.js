@@ -1,41 +1,43 @@
 (() => {
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window) || !Element.prototype.getAnimations) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width: 767px)');
 
-  const formatter = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 1 });
-  const duration = 1550;
-  const characters = '练学英音能力词句识读说听写';
-  const skillName = '听说读写';
+  document.querySelectorAll('.faculty').forEach(root => {
+    const panel = root.closest('.page, [data-mobile-panel]');
+    const cards = [...root.querySelectorAll('article')];
+    const lastMetric = root.querySelector('.team-metric:last-child');
+    let session;
+    const finished = el => Promise.all(el.getAnimations().map(animation => animation.finished));
 
-  const observer = new IntersectionObserver(entries => {
-    for (const { isIntersecting, target } of entries) {
-      if (!isIntersecting) continue;
-      observer.unobserve(target);
+    function refresh() {
+      const active = !reduced.matches && root.getClientRects().length > 0;
+      if (active === Boolean(session)) return;
+      session?.disconnect();
+      session = null;
+      root.classList.toggle('staged', active);
+      cards.forEach(card => card.classList.remove('focused'));
+      if (!active) return;
 
-      const counts = Array.from(target.querySelectorAll('[data-count]'), node => ({
-        node, goal: Number(node.dataset.count), precision: node.dataset.count.includes('.') ? 10 : 1
-      }));
-      const skills = target.querySelector('[data-scramble]');
-      let start;
-
-      function animate(now) {
-        start ??= now;
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - (1 - progress) ** 3;
-
-        for (const { node, goal, precision } of counts) {
-          node.textContent = formatter.format(Math.floor(goal * eased * precision) / precision);
-        }
-        const step = Math.floor((now - start) / 85);
-        skills.textContent = Array.from(skillName, (character, i) =>
-          progress >= 0.62 + i * 0.12 ? character : characters[(step + i * 3) % characters.length]
-        ).join('');
-
-        if (progress < 1) requestAnimationFrame(animate);
+      // Observe one card at a time so fast scrolling cannot reverse the order.
+      let index = 0;
+      const observer = new IntersectionObserver(entries => {
+        if (session !== observer || !entries.some(e => e.isIntersecting || e.boundingClientRect.bottom <= 0)) return;
+        observer.disconnect();
+        const card = cards[index++];
+        card.classList.add('focused');
+        finished(card).then(next, next);
+      }, {rootMargin:'0px 0px -8% 0px'});
+      function next() {
+        if (session === observer && cards[index]) observer.observe(cards[index]);
       }
-
-      requestAnimationFrame(animate);
+      session = observer;
+      finished(lastMetric).then(next, next);
     }
-  }, { threshold: 0.25 });
 
-  document.querySelectorAll('.team-total').forEach(totals => observer.observe(totals));
+    new MutationObserver(refresh).observe(panel, {attributeFilter:['class','hidden']});
+    reduced.addEventListener('change', refresh);
+    mobile.addEventListener('change', refresh);
+    refresh();
+  });
 })();
