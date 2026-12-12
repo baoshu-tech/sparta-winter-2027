@@ -113,10 +113,21 @@ html:has(#lightbox[open]){overflow:hidden}
  .top{flex-direction:column;gap:7px;padding:8px}.nav{justify-content:center;gap:3px}.nav button{padding:8px 6px}
 }
 @media(max-width:767px){
- #mobile-site .m-nav{grid-template-columns:repeat(4,1fr);gap:2px;padding:5px 6px calc(5px + env(safe-area-inset-bottom))}
- #mobile-site .m-nav button{font-size:clamp(12px,3.5vw,15px);min-height:34px;line-height:1.1}
+ #mobile-site .m-nav{
+   grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 4px;
+   padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+   background:#dce9ff;border-top:1px solid #b7cff6;box-shadow:0 -4px 16px #123a8312
+ }
+ #mobile-site .m-nav button{
+   font-size:clamp(13px,3.6vw,15px);line-height:1.25;min-height:37px;
+   padding:0;color:#163972;font-weight:500;border-radius:9px
+ }
+ #mobile-site .m-nav button[aria-current=page]{background:var(--blue);color:white;font-weight:700}
+ #mobile-site .m-nav button span{display:inline;margin:0;line-height:inherit;font-size:inherit;color:inherit}
+ #mobile-site .m-nav button:active{background:#bdd5ff}
+ html{scroll-padding-bottom:calc(104px + env(safe-area-inset-bottom))}
  #mobile-site .m-switch button{font-size:clamp(12px,3.45vw,15px)}
- #mobile-site .m-footer{padding:16px 0 calc(98px + env(safe-area-inset-bottom))}
+ #mobile-site .m-footer{padding:16px 0 calc(104px + env(safe-area-inset-bottom))}
  #mobile-site .m-panel>:last-child{margin-bottom:0}
  .listen section>h2,.listen .ls-goals h2{font-size:6.6cqw}
  .writing .ls-drills>h2{font-size:5.45cqw}
@@ -186,20 +197,12 @@ html:has(#lightbox[open]){overflow:hidden}
 .writing .ls-goals ol{padding:1.35em}
 .writing .ls-rows article{grid-template-columns:6% 34% 1fr}
 @media(max-width:767px){
- #mobile-site .m-nav{grid-template-columns:repeat(8,minmax(0,1fr));gap:0;padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
- #mobile-site .m-nav button{font-size:clamp(10px,2.71vw,13px);font-weight:400;line-height:1.3;min-height:42px;letter-spacing:-.02em;padding:0;border-radius:7px}
- #mobile-site .m-nav button[aria-current=page]{font-weight:650}
- #mobile-site .m-nav button span{display:inline;margin:0;line-height:inherit;font-size:inherit;color:inherit}
- #mobile-site .m-footer{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
  .writing .ls-goals ol{padding:4cqw}
  .writing .ls-copy p{font-size:4cqw}
  .writing .ls-rows p{margin-left:-10cqw}
  .writing .ls-rows h3{margin-bottom:.8em}
 }
-@media(max-width:374px){
- #mobile-site .m-nav button{font-size:11px}
- #mobile-site .m-nav button span{display:block}
-}
+
 .results>div>button:first-child{position:relative}
 @media(prefers-reduced-motion:no-preference){
  .results:not(.explored)>div>button:first-child::after{
