@@ -1,0 +1,50 @@
+.winter-intro{--ink:#1958d7;--sun:#ffdb36;background:#fff;text-align:center;overflow:hidden;border-radius:28px;padding:18px 0 32px;color:#102e78;container-type:inline-size}
+.winter-art{position:relative;display:grid;place-items:center;aspect-ratio:3060/724;animation:winter-zoom 2.4s cubic-bezier(.19,.79,.24,1) both}
+.winter-art svg{position:absolute;inset:0;width:100%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.winter-art svg:last-child{clip-path:polygon(19% 0,24% 0,24% 100%,19% 100%,19% 0,71% 0,75.5% 0,75.5% 100%,71% 100%,71% 0)}
+.winter-art path{fill:none;stroke:var(--sun);stroke-width:78;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;animation:winter-draw 2.6s cubic-bezier(.46,.03,.29,1) both}
+.winter-art h1{position:relative;color:var(--ink);font-size:10.45cqw;font-weight:950;line-height:1.2;letter-spacing:-.055em;white-space:nowrap;margin:0;-webkit-text-stroke:.035em currentColor}
+@keyframes winter-zoom{from{transform:scale(.55);opacity:.15}35%{opacity:1}to{transform:scale(1);opacity:1}}
+@keyframes winter-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.winter-en{font:bold clamp(12px,1.7cqw,23px)/1.25 Arial,sans-serif;letter-spacing:.21em;color:var(--ink);text-transform:uppercase}
+.winter-options{display:flex;justify-content:center;gap:14px;margin:32px 0 22px}
+.winter-options button{border:0;font-size:clamp(15px,2cqw,24px);font-weight:850;line-height:1.4;padding:.48em 1em;border-radius:9px;background:var(--ink);color:white;transition:transform .18s}
+.winter-options button+button{background:var(--sun);color:#102e78}
+.winter-options button:hover{transform:translateY(-3px)}
+.winter-intro h2{margin:0;font-size:clamp(25px,3.4cqw,43px);line-height:1.25;letter-spacing:-.04em}
+.winter-intro p{font-size:clamp(16px,1.55cqw,20px);line-height:1.75;margin:14px auto 20px;color:#304772}
+.winter-intro p b{color:var(--ink)}
+.winter-meta{font-size:15px;font-weight:700;color:#49628c}
+.winter-meta span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ink);vertical-align:middle;margin:0 14px}
+#home .press-section,.m-panel .m-press{background:none;border:none;padding:0;margin:12px 0 20px}
+#home .press-section .section{margin:0 0 18px;padding:0}
+:is(.press-grid,.m-press-list)>a:nth-child(1){--scene:url(images/classroom-07.webp)}
+:is(.press-grid,.m-press-list)>a:nth-child(2){--scene:url(images/classroom-04.webp)}
+:is(.press-grid,.m-press-list)>a:nth-child(3){--scene:url(images/classroom-09.webp)}
+:is(.press-grid,.m-press-list)>a:nth-child(4){--scene:url(images/classroom-06.webp)}
+#home .press-grid a,#mobile-site .m-press-item{isolation:isolate;position:relative;overflow:hidden;background:#111;color:white;border:none}
+:is(.press-grid,.m-press-list)>a:before,:is(.press-grid,.m-press-list)>a:after{content:"";position:absolute;inset:0;z-index:-2;background:var(--scene) center/cover;transition:transform .6s ease}
+:is(.press-grid,.m-press-list)>a:after{z-index:-1;background:linear-gradient(160deg,#0007,#000b 70%,#0009)}
+:is(.press-grid,.m-press-list)>a:hover:before{transform:scale(1.06)}
+#home .press-number,#mobile-site .m-press-number{color:#ffdb36;opacity:1}
+#home .press-card h3,#mobile-site .m-press-item h3{color:white;text-shadow:0 1px 5px #0007}
+#home .press-card .press-link,#mobile-site .m-press-read{border:0;border-radius:0;padding:0;box-shadow:none;background:none;color:white}
+.press-link:after,.m-press-read:after{content:" ↗";margin-left:4px;color:#ffdb36}
+@media(max-width:767px){
+.winter-intro{border-radius:20px;padding:26px 0 23px;margin-bottom:26px}
+.winter-art{aspect-ratio:3.6}
+.winter-art h1{font-size:11.3cqw}
+.winter-en{font-size:3.25cqw;letter-spacing:.16em;margin-top:3px}
+.winter-options{gap:2.6cqw;margin:24px 0 20px}
+.winter-options button{font-size:4.4cqw;padding:.57em .72em;border-radius:7px}
+.winter-intro h2{font-size:7.3cqw}
+.winter-intro p{font-size:clamp(14px,4.12cqw,18px);margin:12px auto 16px;width:90%;text-wrap:balance}
+.winter-intro p br{display:none}
+.winter-meta{font-size:clamp(11px,3.4cqw,15px)}
+.winter-meta span{margin:0 7px}
+#mobile-site .m-press-item{padding:21px 18px;min-height:139px;border-radius:17px}
+#mobile-site .m-press-number{font-size:17px;line-height:1.35}
+#mobile-site .m-press-read{margin-top:14px}
+.m-panel .m-press{padding-bottom:90px}
+}
+@media(prefers-reduced-motion:reduce){.winter-art,.winter-art path{animation:none}.winter-options button,:is(.press-grid,.m-press-list)>a:before{transition:none}}
