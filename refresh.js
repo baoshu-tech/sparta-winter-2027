@@ -54,7 +54,13 @@
    const cards=[...grid.children];
    function arrange(){
      const columns=Array.from({length:compact.matches?2:3},()=>document.createElement('div'));
-     cards.forEach((card,i)=>columns[i%columns.length].append(card));
+     const heights=compact.matches?[.23,0]:[.33,0,.2];
+     cards.forEach((card,i)=>{
+       const j=i<columns.length?i:heights.indexOf(Math.min(...heights));
+       const img=card.querySelector('img');
+       heights[j]+=Number(img.getAttribute('height'))/Number(img.getAttribute('width'))+.06;
+       columns[j].append(card);
+     });
      grid.replaceChildren(...columns);
    }
    compact.addEventListener('change',arrange);

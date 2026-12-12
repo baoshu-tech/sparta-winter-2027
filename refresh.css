@@ -150,3 +150,19 @@ html:has(#lightbox[open]){overflow:hidden}
  #mobile-site [data-pane=fees] .enrollment-grid>.course-pricing{border:0;padding:0;margin:0}
  .ticket>b{font-size:3.9cqw}
 }
+.faculty-portrait::after,.faculty-portrait>span,.illustration-badge{pointer-events:none}
+.faculty-hero .class-scenes{z-index:0}
+.faculty-hero .faculty-title,.faculty-hero .team-total{position:relative;z-index:1}
+.clippings button img{max-width:100%}
+@media(max-width:767px){
+ .timetable p{line-height:1.45;margin-top:.52em}
+ .timetable p span{display:block}
+ .writing .ls-copy p{text-wrap:balance}
+ .writing .ls-drills>h2{font-size:5.18cqw}
+ #mobile-site .price-terms{text-wrap:pretty;font-size:13px}
+ #mobile-site [data-pane=fees] .price-row{flex-wrap:nowrap;gap:5%;justify-content:start}
+ #mobile-site [data-pane=fees] .core-price strong{font-size:clamp(25px,8vw,36px)}
+ #mobile-site [data-pane=fees] .early-price{padding:9px 10px;border:1px solid currentColor}
+ #mobile-site [data-pane=fees] .early-price b{font-size:clamp(16px,5vw,22px)}
+ #mobile-site [data-pane=fees] .enrollment-grid>div:last-child{margin-top:0;padding-top:12px;border-top:1px solid #ffffff73}
+}
