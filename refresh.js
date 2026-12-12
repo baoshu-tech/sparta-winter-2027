@@ -67,3 +67,54 @@
    arrange();
  });
 })();
+(()=>{
+ document.querySelectorAll('.results').forEach(box=>box.addEventListener('click',e=>{
+   if(e.target.closest('button'))box.classList.add('explored');
+ }));
+ if(!('IntersectionObserver' in window))return;
+ const targets=[
+   '.listen>section:not(.ls-hero)',
+   ':is(.m-junior-course,.m-ielts-course)>:not(.listen)',
+   ':is(#junior,#ielts)>.grid>:not(.listen)',
+   '[data-pane=schedule]>.card',
+   ':is(#signup,[data-mobile-panel=signup])>:is(.ticket,.m-switch,details)',
+   '[data-pane=fees]>.card'
+ ].join(',');
+ const blocks=[...document.querySelectorAll(targets)];
+ const io=new IntersectionObserver(entries=>{
+   const ready=entries.filter(e=>e.isIntersecting&&e.target.getClientRects().length)
+      .sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+   let prior=null,delay=0;
+   for(const {target} of ready){
+     if(!target.classList.contains('turn-wait'))continue;
+     const owner=target.closest('.page,.m-panel');
+     if(owner!==prior){prior=owner;delay=0}
+     const hero=owner.querySelector('.ls-hero');
+     if(hero&&target.matches('.ls-goals')){
+       const copy=target.previousElementSibling?.querySelector('.ls-copy');
+       const moving=copy?.getAnimations?.().find(a=>a.animationName==='course-enter');
+       if(moving)delay=Math.max(0,600-moving.currentTime);
+     }
+     target.style.setProperty('--turn-delay',delay+'ms');
+     target.classList.replace('turn-wait','turn-show');
+     io.unobserve(target);
+     delay+=220;
+   }
+ },{rootMargin:'0px 0px -4% 0px'});
+ function prepare(el){
+   io.unobserve(el);
+   el.classList.remove('turn-show');
+   el.classList.add('turn-wait');
+   io.observe(el);
+ }
+ blocks.forEach(prepare);
+ const reset=new MutationObserver(changes=>{
+   for(const {target} of changes){
+     if(target.hidden||target.matches('.page:not(.active)')){
+       blocks.filter(el=>target.contains(el)).forEach(prepare);
+     }
+   }
+ });
+ document.querySelectorAll('.page,.m-panel,[data-pane]').forEach(el=>
+   reset.observe(el,{attributes:true,attributeFilter:el.matches('.page')?['class']:['hidden']}));
+})();
