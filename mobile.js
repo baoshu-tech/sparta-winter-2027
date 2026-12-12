@@ -1,7 +1,7 @@
 (()=>{
-const root=document.getElementById('mobile-site'),keys=['overview','courses','schedule','environment','history','feedback','signup'];
+const root=document.getElementById('mobile-site'),keys=['overview','courses','faculty','schedule','environment','history','feedback','signup'];
 const mq=matchMedia('(max-width:767px)');let active='overview';let resetCourseIntros=()=>{};
-const map={home:'overview',junior:'courses',ielts:'courses',archive:'history',parents:'feedback'};
+const map={faculty:'faculty',home:'overview',junior:'courses',ielts:'courses',archive:'history',parents:'feedback'};
 function motion(){root.querySelectorAll('.m-motion').forEach(t=>t.classList.toggle('is-paused',document.hidden||!mq.matches||t.closest('[data-mobile-panel]')?.dataset.mobilePanel!==active||modal.open||!!t.closest('[hidden]')));}
 function show(key,write=true){if(!keys.includes(key))key='overview';if(key==='courses'&&active!=='courses'){resetCourseIntros();resetHighlights();}active=key;pauseAll();if(modal.open)modal.close();root.querySelectorAll('[data-mobile-panel]').forEach(p=>p.hidden=p.dataset.mobilePanel!==key);root.querySelectorAll('.m-nav button').forEach(b=>{if(b.dataset.mobileGo===key)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});if(write)history.pushState(null,'','#m-'+key);if(mq.matches)window.scrollTo({top:0,behavior:'instant'});motion();}
 root.querySelectorAll('[data-mobile-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.mobileGo)));
@@ -56,6 +56,6 @@ if ('IntersectionObserver' in window) {
  resetCourseIntros();
 }
 function fromHash(){const hash=location.hash.slice(1);show(hash.startsWith('m-')?hash.slice(2):(map[hash]||'overview'),false);}
-window.addEventListener('popstate',fromHash);window.addEventListener('hashchange',fromHash);mq.addEventListener('change',()=>{pauseAll();motion();if(!mq.matches&&location.hash.startsWith('#m-'))nav({overview:'home',courses:'junior',schedule:'junior',environment:'home',history:'archive',feedback:'parents',signup:'junior'}[active],false);});
+window.addEventListener('popstate',fromHash);window.addEventListener('hashchange',fromHash);mq.addEventListener('change',()=>{pauseAll();motion();if(mq.matches)fromHash();else if(location.hash.startsWith('#m-'))nav({faculty:'faculty',overview:'home',courses:'junior',schedule:'junior',environment:'home',history:'archive',feedback:'parents',signup:'junior'}[active],false);});
 document.addEventListener('visibilitychange',motion);new MutationObserver(motion).observe(modal,{attributes:true,attributeFilter:['open']});fromHash();
 })();
