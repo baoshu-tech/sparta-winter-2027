@@ -64,11 +64,11 @@
 }
 @media(prefers-reduced-motion:no-preference){
  .winter-options{perspective:900px}
- .winter-options button{animation:camp-turn .58s 1.85s cubic-bezier(.2,.74,.32,1.18) backwards;transform-origin:center;backface-visibility:hidden}
- .winter-options button+button{animation-delay:2s;animation-name:camp-turn-back}
+ .winter-options button{animation:camp-turn .58s 2.30s cubic-bezier(.2,.74,.32,1.18) backwards;transform-origin:center;backface-visibility:hidden}
+ .winter-options button+button{animation-delay:2.45s;animation-name:camp-turn-back}
  .winter-options button:focus-visible{animation:none}
- .winter-intro h2{animation:camp-pop .58s 2.58s cubic-bezier(.21,.75,.32,1.2) backwards}
- .gold-offer{animation:camp-in .72s 3.16s cubic-bezier(.19,.8,.26,1) backwards}
+ .winter-intro h2{animation:camp-pop .58s 3.03s cubic-bezier(.21,.75,.32,1.2) backwards}
+ .gold-offer{animation:camp-in .72s 3.61s cubic-bezier(.19,.8,.26,1) backwards}
  .press-wait:not(.press-in):not(:focus-within){opacity:0;transform:translateY(28px)}
  #home .press-wait,#mobile-site .press-wait{transition:opacity .64s ease var(--stagger,0ms),transform .65s cubic-bezier(.2,.75,.24,1) var(--stagger,0ms)}
 }
@@ -76,3 +76,22 @@
 @keyframes camp-turn-back{from{opacity:0;transform:translateY(24%) rotateX(-90deg)}to{opacity:1;transform:none}}
 @keyframes camp-pop{from{opacity:0;transform:scale(.25)}to{opacity:1;transform:scale(1)}}
 @keyframes camp-in{from{opacity:0;transform:translateX(115%)}to{opacity:1;transform:translateX(0)}}
+
+.winter-options button{position:relative;--flake:#fff;--edge:#1958d7}
+.winter-options button+button{--flake:#1958d7;--edge:#ffdb36}
+.winter-options button:before,.winter-options button:after{
+ content:"";position:absolute;pointer-events:none;width:1.18em;height:1.18em;
+ background:var(--flake);top:-.44em;left:-.38em;transform:rotate(13deg);
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -15 30 30'%3E%3Cg fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath id='a' d='M0 -13V13M-4 -10L0 -6L4 -10M-4 10L0 6L4 10'/%3E%3Cuse href='%23a' transform='rotate(60)'/%3E%3Cuse href='%23a' transform='rotate(120)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+}
+.winter-options button:after{width:.72em;height:.72em;left:auto;top:auto;right:.09em;bottom:.06em;transform:rotate(-18deg)}
+.winter-options button+button:before{left:auto;right:-.38em;transform:rotate(-12deg)}
+.winter-options button+button:after{left:.09em;right:auto}
+.winter-options button:first-child:before{background:linear-gradient(145deg,#70adff 43%,white 44%)}
+@media(prefers-reduced-motion:no-preference){
+ .winter-en{animation:camp-en .45s ease-out 1.85s backwards}
+ #home .press-section,#mobile-site .m-press{animation:camp-news .45s ease-out 4.33s backwards}
+ .winter-options button,.winter-intro h2,.gold-offer{animation-fill-mode:backwards}
+}
+@keyframes camp-en{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes camp-news{from{opacity:0;visibility:hidden;transform:translateY(16px)}to{opacity:1;visibility:visible;transform:none}}
